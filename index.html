@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Clothing Shop</title>
+  <style>
+    /* include your original CSS from your single file (the styles you provided) */
+    * { box-sizing: border-box; 
+    }
+
+    body { font-family: Arial, sans-serif; margin: 0; background: #f9f9f9; }
+
+    header { background-color: #222; color: white; display: flex; justify-content: space-between; align-items: center; padding: 15px 30px; position: sticky; top: 0; z-index: 1000; }
+    header .logo { font-weight: bold; font-size: 24px; }
+    nav a { color: white; text-decoration: none; margin-left: 25px; font-weight: 500; font-size: 16px; cursor: pointer; }
+    nav a:hover { text-decoration: underline; }
+    .banner { width: 100%; max-height: 300px; overflow: hidden; position: relative; margin-top: 10px; user-select: none; }
+    .banner img { width: 100%; height: 300px; object-fit: cover; display: block; }
+    .banner-text { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: white; text-shadow: 0 2px 8px rgba(0,0,0,0.8); text-align: center; font-size: 2.5rem; font-weight: 700; letter-spacing: 2px; padding: 0 15px; }
+    main { max-width: 1200px; margin: 30px auto; padding: 0 15px; }
+    .section-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+    .section-header h2 { font-weight: 700; font-size: 24px; }
+    .view-all { font-weight: 600; color: #007bff; cursor: pointer; display: flex; align-items: center; font-size: 16px; user-select: none; }
+    .view-all span.arrow { margin-left: 5px; font-weight: 900; font-size: 18px; transition: transform 0.3s ease; }
+    .view-all:hover span.arrow { transform: translateX(5px); }
+    .products { display: flex; gap: 20px; flex-wrap: wrap; padding-bottom: 10px; }
+    .product-card { background: white; border-radius: 6px; box-shadow: 0 1px 6px rgb(0 0 0 / 0.1); flex: 0 0 calc(25% - 15px); display: flex; flex-direction: column; align-items: center; padding: 15px; transition: box-shadow 0.3s ease; box-sizing: border-box; }
+    .product-card:hover { box-shadow: 0 6px 18px rgb(0 0 0 / 0.15); }
+    .product-card img { width: 150px; height: 150px; object-fit: cover; border-radius: 6px; margin-bottom: 12px; }
+    .product-name { font-weight: 600; margin-bottom: 4px; text-align: center; }
+    .product-price { font-weight: 700; color: #555; margin-bottom: 10px; font-size: 16px; text-align: center; }
+    .btn-add-cart { background-color: #28a745; border: none; padding: 8px 12px; border-radius: 4px; color: white; font-weight: 600; cursor: pointer; transition: background-color 0.3s ease; }
+    .btn-add-cart:hover { background-color: #218838; }
+    @media (max-width: 1024px) { .product-card { flex: 0 0 calc(33.33% - 13.33px); } }
+    @media (max-width: 768px) { .product-card { flex: 0 0 calc(50% - 10px); } .product-card img { width: 130px; height: 130px; } }
+    @media (max-width: 480px) { .product-card { flex: 0 0 100%; } .product-card img { width: 100%; height: auto; } .banner-text { font-size: 1.5rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">ClothesShop</div>
+    <nav>
+      <a href="/">Home</a>
+      <a href="cart.html">Cart (<span id="cartCount">0</span>)</a>
+    </nav>
+  </header>
+
+  <div class="banner">
+    <img src="https://marketplace.canva.com/EAFWecuevFk/1/0/1600w/canva-grey-brown-minimalist-summer-season-collections-banner-landscape-VXEmg9V800o.jpg" alt="Clothing Banner" />
+  </div>
+
+  <main>
+    <section>
+      <div class="section-header">
+        <h2>New Arrivals</h2>
+        <div class="view-all" onclick="alert('View all New Arrivals clicked!')">
+          View All <span class="arrow">→</span>
+        </div>
+      </div>
+      <div class="products-card" id="newArrivals"></div>
+    </section>
+
+    <section style="margin-top: 40px;">
+      <div class="section-header">
+        <h2>Best Sellers</h2>
+        <div class="view-all" onclick="alert('View all Best Sellers clicked!')">
+          View All <span class="arrow">→</span>
+        </div>
+      </div>
+      <div class="products-card" id="bestSellers"></div>
+    </section>
+  </main>
+
+  <script>
+    let cart = [];
+     const newArrivals = [
+    {
+      id: 1,
+      name: "T-Shirt",
+      price: "$19.99",
+      img: "https://cf-images.ap-southeast-1.prod.boltdns.net/v1/jit/5745608584001/ba777fbb-859d-41e0-8074-3248980d40fc/main/1280x720/9s280ms/match/image.jpg"
+    },
+    {
+      id: 2,
+      name: "Jeans",
+      price: "$39.99",
+      img: "https://assets.myntassets.com/dpr_1.5,q_30,w_400,c_limit,fl_progressive/assets/images/2025/FEBRUARY/20/SPoqJtlO_d1ec959f8b17418ba62b6be48b9c8b18.jpg"
+    },
+    {
+      id: 3,
+      name: "Jacket",
+      price: "$59.99",
+      img: "https://cdn.shopify.com/s/files/1/0003/2725/4068/files/image4_d10b8fe3-b080-4138-9ab3-2b96077bd989_480x480.jpg?v=1625166687"
+    },
+    {
+      id: 4,
+      name: "Sneakers",
+      price: "$49.99",
+      img: "https://assets.ajio.com/medias/sys_master/root/20241118/x7ix/673a6e9dc148fa1b30d1e335/-473Wx593H-700768567-white-MODEL.jpg"
+    }
+  ];
+
+  const bestSellers = [
+    {
+      id: 5,
+      name: "Cap",
+      price: "$9.99",
+      img: "https://m.media-amazon.com/images/I/71drseBpLrL._AC_SL1500_.jpg"
+    },
+    {
+      id: 6,
+      name: "Scarf",
+      price: "$14.99",
+      img: "https://d13676iop780hb.cloudfront.net/products/KCS-914-A24-48E12A-1__1500x2000.jpg"
+    },
+    {
+      id: 7,
+      name: "Watch",
+      price: "$99.99",
+      img: "https://www.carlington.in/cdn/shop/files/Carlington_elite_analog_ladies_watch_CT_2014_rosegold.jpg?v=1696691332&width=2400"
+    },
+    {
+      id: 8,
+      name: "Sunglasses",
+      price: "$29.99",
+      img: "https://images.meesho.com/images/products/401192752/psxw0_512.webp?width=512"
+    }
+  ];
+
+
+
+    // Load cart from localStorage if present
+    if (localStorage.getItem('cart')) {
+      try {
+        cart = JSON.parse(localStorage.getItem('cart'));
+      } catch (e) {
+        cart = [];
+      }
+    }
+
+    function updateCartCount() {
+      const totalQty = cart.reduce((sum, item) => sum + item.quantity, 0);
+      document.getElementById('cartCount').textContent = totalQty;
+    }
+
+    function createProductCard(product) {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+
+      const img = document.createElement('img');
+      img.src = product.img;
+      img.alt = product.name;
+
+      const name = document.createElement('p');
+      name.className = 'product-name';
+      name.textContent = product.name;
+
+      const price = document.createElement('p');
+      price.className = 'product-price';
+      price.textContent = product.price;
+
+      const btn = document.createElement('button');
+      btn.className = 'btn-add-cart';
+      btn.textContent = 'View Details';
+      btn.onclick = () => {
+        // Navigate to product page with id param
+        window.location.href = `product1.html?id=${product.id}`;
+      };
+
+      card.appendChild(img);
+      card.appendChild(name);
+      card.appendChild(price);
+      card.appendChild(btn);
+      return card;
+    }
+
+    function renderProducts(productsData) {
+      const na = productsData.newArrivals;
+      const bs = productsData.bestSellers;
+      const naDiv = document.getElementById('newArrivals');
+      const bsDiv = document.getElementById('bestSellers');
+      naDiv.innerHTML = '';
+      bsDiv.innerHTML = '';
+
+      na.forEach(p => naDiv.appendChild(createProductCard(p)));
+      bs.forEach(p => bsDiv.appendChild(createProductCard(p)));
+    }
+
+    // Fetch product data
+    fetch('/api/products')
+      .then(res => res.json())
+      .then(data => {
+        renderProducts(data);
+        updateCartCount();
+      })
+      .catch(err => {
+        console.error("Failed to fetch products:", err);
+      });
+     
+  </script>
+</body>
+</html>
